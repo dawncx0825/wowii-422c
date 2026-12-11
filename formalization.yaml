@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 422c is false"
+  description: >-
+    A Lean proof that Written on the Wall II (Graffiti.pc) Conjecture 422c fails. The conjecture
+    claims i(G) <= alpha(G[A]) + 2 floor(Delta(G[V - A]) / 3) for every connected graph on more
+    than three vertices, where A is the set of vertices of degree at most n/2. The counterexample
+    is Zixuan He's 162-vertex graph: the complete join of two copies of K_9, with eight pendant
+    vertices attached to every clique vertex. Every degree exceeds 81, so A is empty; the maximum
+    degree is 97, so the right-hand side is 64, while the independent domination number is 65.
+  authors:
+    - "An Xiru"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "An Xiru"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "website"
+    location: "Conjecture 422c"
+    relationship: "background"
+    note: >-
+      States the conjecture.
+  - title: "A counterexample to Written on the Wall II Conjecture 422c"
+    authors:
+      - "Zixuan He"
+    id: "https://doi.org/10.5281/zenodo.24670208"
+    type: "preprint"
+    location: "Zenodo preprint"
+    relationship: "formalizes"
+    note: >-
+      Gives the 162-vertex counterexample formalized here.
+  - title: "Formal Conjectures"
+    authors:
+      - "Google DeepMind and contributors"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "repository"
+    location: "FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean"
+    relationship: "background"
+    note: >-
+      The compared statement and the definitions of independent domination are copied verbatim
+      from this repository.
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The compared Challenge states the negation of Conjecture 422c exactly as in Formal
+    Conjectures: it is not the case that every connected finite simple graph on more than three
+    vertices satisfies the inequality. The independent domination number is the infimum of the
+    sizes of finite independent dominating sets, as in Formal Conjectures; independence number
+    and maximum degree are Mathlib's.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "Written on the Wall II, Conjecture 422c is false"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude agent sessions with Lean and Lake"
+      tool_setup: >-
+        The agent wrote the Lean definitions of the graph and the proof; every proof term is
+        checked by the Lean kernel. Finite counting steps use the kernel's `decide`.
+      cost:
+        wall_time: "A few hours"
+        spend_usd: "Subscription-based; exact amount not tracked"
+        hardware: "Cloud development container"
+      prompting_notes: >-
+        The human maintainer asked for formal proofs of solved statements that had none.
+  spend_usd: "Subscription-based; exact total not tracked"
+  notes: >-
+    AI-written formalization of a counterexample found by Zixuan He.
+
+fidelity:
+  divergences: >-
+    None known. The statement is the one in Formal Conjectures, including its convention that
+    Delta of a graph with no vertices is 0 and that i(G) is an infimum over finite sets.
+
+review:
+  status: "agent-reviewed and self-assessed"
+  notes: >-
+    Lean checks the proof; `#print axioms` shows only propext, Classical.choice and Quot.sound.
+    No independent specialist review is recorded.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture422c"
+  statements:
+    - source: "Written on the Wall II, Conjecture 422c"
+      lean: "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+      module: "Challenge"
+      status: "disproved"
+      note: >-
+        The Lean theorem is the negation of the conjecture, stated as in Formal Conjectures.
+
+acknowledgements: >-
+  Ermelinda DeLaVina's Graffiti.pc posed the conjecture; Zixuan He found the counterexample.
+  The statement comes from Google DeepMind's Formal Conjectures. Built on Mathlib.
