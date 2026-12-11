@@ -1,11 +1,14 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["WrittenOnTheWallII.GraphConjecture422c.conjecture422c"],
-  "definition_names": [
-    "SimpleGraph.IsDominating",
-    "SimpleGraph.indepDominationNumber"
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
   ],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }
